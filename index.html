@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair Color Live — try hair colors in your camera</title>
+<meta name="description" content="See yourself in a new hair color before you dye it, live in your iPhone’s camera.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* Same palette and font stack as privacy.html, so the pages read as one
+     site rather than several. */
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #6b6b70;
+    --rule: #e3e3e6;
+    --accent: #8a4fc0;
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131315;
+      --fg: #ececee;
+      --muted: #9d9da3;
+      --rule: #2c2c30;
+      --accent: #f08ab8;
+      --on-accent: #131315;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 4rem 1.25rem 3rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Prose is left-aligned so each line is easy to track back to its start;
+     only the title and the button are centred. */
+  main { max-width: 34rem; margin: 0 auto; }
+  h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 1.5rem; letter-spacing: -.02em; text-align: center; }
+  /* The section headings are set in capitals, so the size does the separating:
+     caps at body size read as shouting, caps at this size read as a heading. */
+  h2 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: .02em;
+    margin: 2.75rem 0 .75rem;
+  }
+  p { margin: 0 0 1rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); margin-bottom: 2.5rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .6rem; }
+  li b { font-weight: 600; }
+  a { color: var(--accent); }
+  .cta { margin-top: 3.5rem; text-align: center; }
+  .btn {
+    display: block;
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    /* Padding rather than a fixed height, so the target grows with the text at
+       larger accessibility sizes instead of clipping it. */
+    padding: .85rem 1.5rem;
+    min-height: 44px;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  /* The button does nothing for a visitor with no mail client, and it fails
+     silently. This is the copyable way out of that. */
+  .fallback { color: var(--muted); font-size: .9rem; margin: 1rem 0 0; }
+  .note { color: var(--muted); font-size: .9rem; }
+  footer {
+    margin-top: 4rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p style="text-align:center"><img src="icon.png" alt="" width="112" height="112" style="border-radius:25px"></p>
+  <h1>Hair Color Live</h1>
+  <p class="lead">See yourself in a new hair color before you dye it, live in your iPhone’s camera.</p>
+
+  <h2>TRY A COLOR</h2>
+  <ul>
+    <li>Tap a color and it’s on your hair, even as you move.</li>
+    <li>Pick a finer tone in the row above it: 16 colors with 5 tones each.</li>
+    <li>Tap the sun for extra shine.</li>
+    <li>Drag the line across the picture to compare two colors.</li>
+  </ul>
+
+  <h2>SEE THE BACK</h2>
+  <p>Tap <b>See the back</b>, then turn your phone and your head in opposite directions while it films for five seconds.
+  Swipe through the photos to see your hair from the side and from behind.</p>
+
+  <h2>ROLL THE DICE</h2>
+  <p>Can’t decide? Tap the dice for a random color. Nod to keep it, or shake your head for the next one.</p>
+
+  <h2>SHOW YOUR STYLIST</h2>
+  <p>Pause, tap <b>Share</b>, and choose <b>Card for my stylist</b>. It shows your hair now, the color you’d like,
+  estimated salon levels and your answers to three questions.</p>
+
+  <h2>IF THE COLOR LOOKS OFF</h2>
+  <ul>
+    <li>Face a window or a lamp. Dim light makes the edges of your hair hard to see.</li>
+    <li>Stand in front of something that isn’t the color of your hair.</li>
+  </ul>
+
+  <div class="cta">
+    <a class="btn" href="mailto:hello@ayust.com?subject=Hair%20Color%20Live">Contact us</a>
+    <p class="fallback">Or write to <a href="mailto:hello@ayust.com">hello@ayust.com</a></p>
+  </div>
+
+  <footer><a href="privacy.html">Privacy Policy</a></footer>
+
+</main>
+</body>
+</html>
