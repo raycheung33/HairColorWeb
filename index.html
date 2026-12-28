@@ -3,10 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayust: Hair Color Mirror</title>
-<meta name="description" content="See yourself in a new hair color before you dye it, live in your phone’s camera.">
+<title>Try On Hair Colors Live – Ayust Hair Color App</title>
+<meta name="description" content="Try on hair colors live in your phone’s camera. See 80 shades on your own hair, from copper to blue black, before you dye it. For iPhone and Android.">
+<link rel="canonical" href="https://ayust.com/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayust">
+<meta property="og:title" content="Try on hair colors live, before you dye">
+<meta property="og:description" content="See 80 shades on your own hair in your phone’s camera. Shake your head for a new one, nod to keep it.">
+<meta property="og:url" content="https://ayust.com/">
+<meta property="og:image" content="https://ayust.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Ayust",
+  "alternateName": "Ayust: Hair Color Mirror",
+  "url": "https://ayust.com/"
+}
+</script>
 <style>
   /* Same palette and font stack as privacy.html, so the pages read as one
      site rather than several. */
@@ -39,8 +58,12 @@
           "Helvetica Neue", Arial, sans-serif;
   }
   /* Prose is left-aligned so each line is easy to track back to its start;
-     only the title and the button are centred. */
+     only the top and the button are centred. */
   main { max-width: 34rem; margin: 0 auto; }
+  .top { text-align: center; }
+  .top img { border-radius: 25px; }
+  h1, .lead, figcaption { text-wrap: balance; }
+  .soon { font-weight: 600; margin-bottom: 2.5rem; }
   h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 1.5rem; letter-spacing: -.02em; text-align: center; }
   /* The section headings are set in capitals, so the size does the separating:
      caps at body size read as shouting, caps at this size read as a heading. */
@@ -51,7 +74,7 @@
     margin: 2.75rem 0 .75rem;
   }
   p { margin: 0 0 1rem; }
-  .lead { font-size: 1.15rem; color: var(--muted); margin-bottom: 2.5rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.25rem; }
   ul { margin: 0 0 1rem; padding-left: 1.2rem; }
   li { margin-bottom: .6rem; }
   li b { font-weight: 600; }
@@ -81,39 +104,92 @@
     color: var(--muted); font-size: .9rem;
     text-align: center;
   }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
+  /* The app's screens: wider than the text where there's room, two by two on a phone. */
+  .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 0 -9rem 1rem; }
+  .screens figure { margin: 0; }
+  .screens img {
+    display: block; width: 100%; height: auto;
+    border: 3px solid #1b1026; border-radius: 22px; background: #1b1026;
+  }
+  .screens figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.4; color: var(--muted); text-align: center; }
+  @media (max-width: 56rem) { .screens { grid-template-columns: repeat(2, 1fr); margin: 0 0 1rem; } }
 </style>
 </head>
 <body>
 <main>
 
-  <p style="text-align:center"><img src="icon.png" alt="" width="112" height="112" style="border-radius:25px"></p>
-  <h1>Ayust</h1>
-  <p class="lead">See yourself in a new hair color before you dye it, live in your phone’s camera.</p>
+  <div class="top">
+    <img src="icon.png" alt="Ayust app icon" width="112" height="112">
+    <h1>Try on hair colors live, before you dye</h1>
+    <p class="lead">Ayust is a mirror that changes your hair color in your phone’s camera. Move, and the color moves with
+    you.</p>
+    <p class="soon">Coming soon to iPhone and Android. Free.</p>
+  </div>
 
-  <h2>ROLL THE DICE</h2>
-  <p>Can’t decide? Tap the dice for a random color on your hair. Shake your head for the next one, or nod to keep it.</p>
+  <div class="screens">
+    <figure>
+      <img src="images/dice.jpg" alt="Purple hair in the Ayust app, with the hints Nod to keep and Shake for the next color" width="540" height="1200">
+      <figcaption>Shake your head for a random color, nod to keep it</figcaption>
+    </figure>
+    <figure>
+      <img src="images/live.jpg" alt="Copper hair shown live in the Ayust app, with rows of colors and tones to choose from" width="540" height="1200">
+      <figcaption>See copper, blonde or pink on your own hair</figcaption>
+    </figure>
+    <figure>
+      <img src="images/compare.jpg" alt="A line down the middle of the picture, with copper hair on one side and rose pink on the other" width="540" height="1200">
+      <figcaption>Drag the line to compare two colors</figcaption>
+    </figure>
+    <figure>
+      <img src="images/tones.jpg" alt="Honey blonde hair in the Ayust app, chosen from five tones of blonde" width="540" height="1200">
+      <figcaption>Fine-tune any color with five tones</figcaption>
+    </figure>
+  </div>
 
-  <h2>TRY A COLOR</h2>
+  <h2>CAN’T DECIDE ON A HAIR COLOR?</h2>
+  <p>Tap the dice, and a row of colors spins and stops on a random shade, right on your hair. Shake your head for the next
+  one, or nod to keep it. You might find a color you’d never have picked.</p>
+
+  <h2>80 SHADES, NATURAL TO BOLD</h2>
   <ul>
-    <li>Tap a color and it’s on your hair, even as you move.</li>
-    <li>Pick a finer tone in the row above it: 16 colors with 5 tones each.</li>
-    <li>Tap the sun for extra shine.</li>
-    <li>Drag the line across the picture to compare two colors.</li>
+    <li><b>Natural:</b> black, brown, chestnut, auburn, copper, blonde and platinum.</li>
+    <li><b>Bold:</b> burgundy, pink, purple, blue and teal.</li>
+    <li><b>Ombré:</b> four colors that fade from roots to ends.</li>
+    <li><b>Tones:</b> five for every color, such as ash blonde, strawberry copper or blue black.</li>
   </ul>
+  <p>Tap the sun to see how a color shines in the light.</p>
 
-  <h2>SEE THE BACK</h2>
+  <h2>SEE THE BACK OF YOUR HAIR</h2>
   <p>Tap <b>See the back</b>, then turn your phone and your head in opposite directions while it films for five seconds.
-  Swipe through the photos to see your hair from the side and from behind.</p>
+  Swipe through the photos to see the color from the side and from behind.</p>
 
   <h2>SHOW YOUR STYLIST</h2>
   <p>Pause, tap <b>Share</b>, and choose <b>Card for my stylist</b>. It shows your hair now, the color you’d like,
   estimated salon levels and your answers to three questions.</p>
 
-  <h2>IF THE COLOR LOOKS OFF</h2>
-  <ul>
-    <li>Face a window or a lamp. Dim light makes the edges of your hair hard to see.</li>
-    <li>Stand in front of something that isn’t the color of your hair.</li>
-  </ul>
+  <h2>QUESTIONS</h2>
+
+  <h3>Can I try light colors on dark hair?</h3>
+  <p>Yes. Ayust can show blonde, platinum or pastel pink on black or brown hair. In real life, going that light usually
+  takes bleach, so ask your stylist what your hair can handle.</p>
+
+  <h3>Will my dyed hair look exactly like this?</h3>
+  <p>No app can promise that. The result depends on your natural color, your hair’s condition and the dye. Use Ayust to
+  choose a direction, and let your stylist match it to their swatches.</p>
+
+  <h3>Are my pictures uploaded?</h3>
+  <p>No. Everything happens on your phone, and your picture only leaves it if you share it. There’s no account and no ads.
+  See the <a href="privacy.html">privacy policy</a>.</p>
+
+  <h3>Is it free?</h3>
+  <p>Yes, all of it. There’s nothing to buy in the app.</p>
+
+  <h3>Which phones does it work on?</h3>
+  <p>iPhones with iOS 26.2 or later, and phones with Android 10 or later.</p>
+
+  <h3>What if the color looks off?</h3>
+  <p>Face a window or a lamp, because dim light makes the edges of your hair hard to see. It also helps to stand in front of
+  something that isn’t the color of your hair.</p>
 
   <div class="cta">
     <a class="btn" href="mailto:hello@ayust.com?subject=Ayust">Contact us</a>
