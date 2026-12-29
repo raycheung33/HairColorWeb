@@ -38,7 +38,7 @@
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
   body {
     margin: 0;
     padding: 3rem 1.25rem;
@@ -70,8 +70,43 @@
   .btn:hover { opacity: .9; }
   .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .note { color: var(--muted); font-size: .9rem; }
-  /* Wider than the text, for more videos side by side. The height keeps the page from jumping while they load. */
-  .wall { max-width: 72rem; min-height: 24rem; margin: 2.5rem auto 0; }
+  button, select { font: inherit; }
+  button { border: 0; cursor: pointer; }
+  /* Wider than the text, for more videos side by side. */
+  .wall { max-width: 72rem; min-height: 24rem; margin: 1.5rem auto 0; }
+  .colors { display: flex; gap: .5rem; overflow-x: auto; margin: 0 -1.25rem 1.25rem; padding: 4px 1.25rem; scrollbar-width: none; }
+  @media (min-width: 40rem) { .colors { flex-wrap: wrap; justify-content: center; } }
+  .chip {
+    display: flex; flex: none; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem 0 .6rem;
+    border: 1px solid var(--rule); border-radius: 99px; background: none; color: inherit; font-size: .95rem;
+  }
+  .chip i { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+  .chip:not(:has(i)) { padding: 0 1rem; }
+  .chip[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .chip:focus-visible, .tile:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+  @media (min-width: 60rem) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .tile { padding: 0; border-radius: 14px; background: none; color: inherit; text-align: left; }
+  .tile div { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 14px; background: var(--rule); }
+  .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile span { display: block; padding: .4rem .25rem .25rem; font-size: .9rem; line-height: 1.35; }
+  .status { text-align: center; color: var(--muted); }
+  .status:empty { display: none; }
+  .more { margin: 1.5rem 0 0; text-align: center; }
+  [hidden] { display: none !important; }
+  dialog {
+    width: min(100vw - 1.5rem, 26rem); max-width: none; max-height: calc(100dvh - 1.5rem); padding: 0; overflow: auto;
+    border: 0; border-radius: 18px; background: var(--bg); color: var(--fg);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .75); }
+  dialog video { display: block; width: 100%; max-height: 68dvh; background: #000; }
+  .about { padding: 1rem; }
+  .about h2 { margin: 0 0 .5rem; letter-spacing: 0; }
+  .moments { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .moments .chip { font-size: .875rem; }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  select { max-width: 9rem; min-height: 44px; padding: 0 .5rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: inherit; }
   footer {
     margin-top: 4rem; padding-top: 1.5rem;
     border-top: 1px solid var(--rule);
@@ -87,33 +122,212 @@
     <a href="index.html"><img src="icon.png" alt="Ayust home" width="72" height="72"></a>
     <h1>What color did the dice pick?</h1>
     <p class="lead">Real people, trying on random hair colors live with Ayust.</p>
-    <!-- TODO: the link of the Senja form. -->
-    <p><a class="btn" href="SENJA_FORM_LINK">Add your clip</a></p>
-    <p class="note">No account needed. For people 18 or over.</p>
   </div>
 
   <div class="wall">
-    <!-- TODO: the embed code of the Senja widget, with data-lazyload="false". It's a Testimonial Masonry that adds new
-         videos by itself once they're approved. -->
-    SENJA_WIDGET_CODE
-    <noscript><p class="note">The videos need JavaScript.</p></noscript>
+    <div class="colors" id="colors" role="group" aria-label="Show a color"></div>
+    <p class="status" id="status" role="status">Loading…</p>
+    <div class="grid" id="grid"></div>
+    <p class="more"><button class="btn" id="more" hidden>Show more</button></p>
+    <noscript><p class="status">The videos need JavaScript.</p></noscript>
   </div>
+
+  <dialog id="viewer" aria-labelledby="name">
+    <video id="video" controls loop muted playsinline></video>
+    <div class="about">
+      <h2 id="name"></h2>
+      <div class="moments" id="moments"></div>
+      <div class="actions">
+        <label class="note">Report
+          <select id="report">
+            <option value="">Choose…</option>
+            <option value="not-me">I didn’t agree to this video</option>
+            <option value="under-18">Someone is under 18</option>
+            <option value="offensive">It’s offensive</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <button class="btn" id="close">Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="text">
     <h2>MAKE YOUR OWN</h2>
     <ol>
       <li>In Ayust, tap <b>Random</b>. Shake your head for the next color, and nod to keep one.</li>
-      <li>Your clip appears at the top right. Tap <b>Share</b> and save it to your photos.</li>
-      <li>Come back here, tap <b>Add your clip</b> and upload it. We look at every video before it appears.</li>
+      <li>Your clip appears at the top right. Tap <b>Add to gallery</b>. There’s no account.</li>
+      <li>We look at every clip before it appears. You need to be 18 or over.</li>
     </ol>
 
     <h2>CHANGED YOUR MIND?</h2>
-    <p>Write to <a href="mailto:hello@ayust.com?subject=Remove%20my%20video">hello@ayust.com</a> and say which video is
-    yours, and we’ll take it down. Tell us too if a video shouldn’t be here.</p>
+    <p>You can delete your clips in the app. If you don’t have it anymore, write to
+    <a href="mailto:hello@ayust.com?subject=Remove%20my%20video">hello@ayust.com</a> and say which one is yours.</p>
 
     <footer><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></footer>
   </div>
 
 </main>
+<script>
+const server = location.protocol === 'https:' ? 'https://api.ayust.com' : `http://${location.hostname || 'localhost'}:3400`;
+const find = (id) => document.getElementById(id);
+const grid = find('grid'), status = find('status'), more = find('more'), viewer = find('viewer'), video = find('video');
+const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+let color = new URLSearchParams(location.search).get('color') || '', next = null, request = 0, open = null;
+
+function make(name, text, className) {
+  const element = document.createElement(name);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+async function ask(path) {
+  const response = await fetch(server + path);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
+function chip(id, name, swatches) {
+  const button = make('button', undefined, 'chip');
+  if (swatches) {
+    const dot = make('i'), [roots, ends] = swatches.map((swatch) => `rgb(${swatch.join(' ')})`);
+    dot.style.background = `linear-gradient(${roots} 25%, ${ends} 75%)`;
+    button.append(dot);
+  }
+  button.append(name);
+  button.setAttribute('aria-pressed', id === color);
+  button.onclick = () => {
+    color = id;
+    history.replaceState(null, '', id ? `?color=${id}` : location.pathname);
+    for (const one of button.parentNode.children) one.setAttribute('aria-pressed', one === button);
+    load();
+  };
+  return button;
+}
+
+async function loadColors() {
+  try {
+    const { colors } = await ask('/colors');
+    const used = colors.filter((one) => one.count || one.id === color);
+    if (used.length) find('colors').append(chip('', 'All'), ...used.map((one) => chip(one.id, one.name, one.swatches)));
+    find('colors').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  } catch { /* The grid says what's wrong. */ }
+}
+
+/** When the color that's being looked for appears. */
+function start(clip) {
+  const shown = color && clip.colors.find((one) => one.color === color);
+  return shown ? Math.max(0, shown.at - 0.5) : 0;
+}
+
+function tile(clip) {
+  const button = make('button', undefined, 'tile'), poster = make('img');
+  Object.assign(poster, { src: clip.poster, alt: '', loading: 'lazy' });
+  const picture = make('div');
+  picture.append(poster);
+  // The clip itself says which color it's showing.
+  button.append(picture, make('span', `Kept ${clip.kept.name}`));
+  button.setAttribute('aria-label', `Watch: ${clip.colors.map((one) => one.name).join(', then ')}`);
+  button.clip = clip;
+  button.onclick = () => show(clip);
+  return button;
+}
+
+async function load(isMore) {
+  const number = ++request;
+  more.disabled = true;
+  if (!isMore) {
+    next = null;
+    more.hidden = true;
+    grid.replaceChildren();
+    status.textContent = 'Loading…';
+  }
+  try {
+    const query = new URLSearchParams({ ...(color && { color }), ...(isMore && { after: next }) });
+    const page = await ask(`/clips?${query}`);
+    // Another color was chosen meanwhile.
+    if (number !== request) return;
+    grid.append(...page.clips.map(tile));
+    next = page.next;
+    status.textContent = grid.children.length ? '' : 'No clips yet. Yours could be the first.';
+  } catch {
+    if (number !== request) return;
+    status.textContent = 'The clips can’t be loaded now. Please try again later.';
+  }
+  more.hidden = !next;
+  more.disabled = false;
+  play();
+}
+
+/** Plays only the two clips closest to the middle of the screen. */
+function play() {
+  if (isStill) return;
+  const middle = innerHeight / 2;
+  const near = viewer.open || document.hidden ? [] : [...grid.children]
+    .map((one) => ({ one, box: one.getBoundingClientRect() }))
+    .filter(({ box }) => box.bottom > innerHeight * 0.15 && box.top < innerHeight * 0.85)
+    .map(({ one, box }) => ({ one, distance: Math.abs((box.top + box.bottom) / 2 - middle) }))
+    .sort((a, b) => a.distance - b.distance).slice(0, 2).map(({ one }) => one);
+  for (const one of grid.children) {
+    const playing = one.querySelector('video');
+    if (playing && !near.includes(one)) {
+      // Or it would go on loading.
+      playing.removeAttribute('src');
+      playing.load();
+      playing.remove();
+    } else if (!playing && near.includes(one)) {
+      const preview = make('video');
+      Object.assign(preview, { muted: true, loop: true, playsInline: true, src: one.clip.preview, poster: one.clip.poster });
+      preview.currentTime = start(one.clip);
+      one.querySelector('img').after(preview);
+      preview.play().catch(() => {});
+    }
+  }
+}
+let waiting = 0;
+function playSoon() {
+  clearTimeout(waiting);
+  waiting = setTimeout(play, 150);
+}
+
+function show(clip) {
+  open = clip;
+  find('name').textContent = `Kept ${clip.kept.name}`;
+  find('moments').replaceChildren(...clip.colors.map((one) => {
+    const button = make('button', one.name, 'chip');
+    button.onclick = () => { video.currentTime = Math.max(0, one.at - 0.5); video.play().catch(() => {}); };
+    return button;
+  }));
+  find('report').value = '';
+  find('report').disabled = false;
+  video.poster = clip.poster;
+  video.src = clip.video;
+  video.currentTime = start(clip);
+  viewer.showModal();
+  play();
+  if (!isStill) video.play().catch(() => {});
+}
+find('close').onclick = () => viewer.close();
+viewer.onclick = (event) => { if (event.target === viewer) viewer.close(); };
+viewer.onclose = () => { video.removeAttribute('src'); video.load(); play(); };
+find('report').onchange = async ({ target }) => {
+  if (!target.value) return;
+  target.disabled = true;
+  const isSent = await fetch(`${server}/clips/${open.id}/report`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: target.value }),
+  }).then((response) => response.ok, () => false);
+  alert(isSent ? 'Thank you. We’ll look at it.' : 'That didn’t work. Please write to hello@ayust.com.');
+  target.disabled = isSent;
+  if (!isSent) target.value = '';
+};
+
+more.onclick = () => load(true);
+addEventListener('scroll', playSoon, { passive: true });
+addEventListener('resize', playSoon);
+document.addEventListener('visibilitychange', play);
+loadColors();
+load();
+</script>
 </body>
 </html>
