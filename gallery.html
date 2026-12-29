@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair Color Gallery – Ayust</title>
+<meta name="description" content="See the hair colors people rolled with Ayust, live on their own hair, and add your own clip. No account needed.">
+<link rel="canonical" href="https://ayust.com/gallery.html">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayust">
+<meta property="og:title" content="What color did the dice pick?">
+<meta property="og:description" content="See the hair colors people rolled with Ayust, and add your own clip.">
+<meta property="og:url" content="https://ayust.com/gallery.html">
+<meta property="og:image" content="https://ayust.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Same palette and font stack as index.html. */
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #6b6b70;
+    --rule: #e3e3e6;
+    --accent: #8a4fc0;
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131315;
+      --fg: #ececee;
+      --muted: #9d9da3;
+      --rule: #2c2c30;
+      --accent: #f08ab8;
+      --on-accent: #131315;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 3rem 1.25rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+  }
+  .text { max-width: 34rem; margin: 0 auto; }
+  .top { text-align: center; }
+  .top img { display: block; margin: 0 auto 1rem; border-radius: 16px; }
+  h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 1rem; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: 1.3rem; line-height: 1.3; letter-spacing: .02em; margin: 3rem 0 .75rem; }
+  p { margin: 0 0 1rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); text-wrap: balance; }
+  ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+  li { margin-bottom: .6rem; }
+  a { color: var(--accent); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: .7rem 1.75rem;
+    min-height: 44px;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note { color: var(--muted); font-size: .9rem; }
+  /* Wider than the text, for more videos side by side. The height keeps the page from jumping while they load. */
+  .wall { max-width: 72rem; min-height: 24rem; margin: 2.5rem auto 0; }
+  footer {
+    margin-top: 4rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="text top">
+    <a href="index.html"><img src="icon.png" alt="Ayust home" width="72" height="72"></a>
+    <h1>What color did the dice pick?</h1>
+    <p class="lead">Real people, trying on random hair colors live with Ayust.</p>
+    <!-- TODO: the link of the Senja form. -->
+    <p><a class="btn" href="SENJA_FORM_LINK">Add your clip</a></p>
+    <p class="note">No account needed. For people 18 or over.</p>
+  </div>
+
+  <div class="wall">
+    <!-- TODO: the embed code of the Senja widget, with data-lazyload="false". It's a Testimonial Masonry that adds new
+         videos by itself once they're approved. -->
+    SENJA_WIDGET_CODE
+    <noscript><p class="note">The videos need JavaScript.</p></noscript>
+  </div>
+
+  <div class="text">
+    <h2>MAKE YOUR OWN</h2>
+    <ol>
+      <li>In Ayust, tap <b>Random</b>. Shake your head for the next color, and nod to keep one.</li>
+      <li>Your clip appears at the top right. Tap <b>Share</b> and save it to your photos.</li>
+      <li>Come back here, tap <b>Add your clip</b> and upload it. We look at every video before it appears.</li>
+    </ol>
+
+    <h2>CHANGED YOUR MIND?</h2>
+    <p>Write to <a href="mailto:hello@ayust.com?subject=Remove%20my%20video">hello@ayust.com</a> and say which video is
+    yours, and we’ll take it down. Tell us too if a video shouldn’t be here.</p>
+
+    <footer><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></footer>
+  </div>
+
+</main>
+</body>
+</html>
