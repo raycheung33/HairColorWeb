@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try On Hair Colors Live – Ayust Hair Color App</title>
-<meta name="description" content="Try on hair colors live in your phone’s camera. See 80 shades on your own hair, from copper to blue black, before you dye it. For iPhone and Android.">
+<meta name="description" content="Try on hair colors live in your phone’s camera. See 80 shades on your own hair, from copper to blue black, before you dye it. Free for iPhone.">
+<meta name="apple-itunes-app" content="app-id=6852967280">
 <link rel="canonical" href="https://ayust.com/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -18,13 +19,26 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Ayust",
-  "alternateName": "Ayust: Hair Color Mirror",
-  "url": "https://ayust.com/"
-}
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Ayust",
+    "alternateName": "Ayust: Hair Color Mirror",
+    "url": "https://ayust.com/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Ayust: Hair Color Mirror",
+    "operatingSystem": "iOS 26.2 or later",
+    "applicationCategory": "LifestyleApplication",
+    "url": "https://ayust.com/",
+    "installUrl": "https://apps.apple.com/app/id6852967280",
+    "image": "https://ayust.com/icon.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+]
 </script>
 <style>
   /* Same palette and font stack as privacy.html, so the pages read as one
@@ -63,7 +77,10 @@
   .top { text-align: center; }
   .top img { border-radius: 25px; }
   h1, .lead, figcaption { text-wrap: balance; }
-  .soon { font-weight: 600; margin-bottom: 2.5rem; }
+  .store { display: inline-block; border-radius: 9px; }
+  .store img { display: block; width: auto; height: 54px; border-radius: 0; }
+  .store:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .soon { color: var(--muted); font-size: .9rem; margin: .75rem 0 2.5rem; }
   h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 1.5rem; letter-spacing: -.02em; text-align: center; }
   /* The section headings are set in capitals, so the size does the separating:
      caps at body size read as shouting, caps at this size read as a heading. */
@@ -124,7 +141,8 @@
     <h1>Try on hair colors live, before you dye</h1>
     <p class="lead">Ayust is a mirror that changes your hair color in your phone’s camera. Move, and the color moves with
     you.</p>
-    <p class="soon">Coming soon to iPhone and Android. Free.</p>
+    <a class="store" href="https://apps.apple.com/app/id6852967280"><img src="images/app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+    <p class="soon">Free. Coming soon to Android.</p>
   </div>
 
   <div class="screens">
@@ -187,7 +205,7 @@
   <p>Yes, all of it. There’s nothing to buy in the app.</p>
 
   <h3>Which phones does it work on?</h3>
-  <p>iPhones with iOS 26.2 or later, and phones with Android 10 or later.</p>
+  <p>iPhones with iOS 26.2 or later. A version for phones with Android 10 or later is coming soon.</p>
 
   <h3>What if the color looks off?</h3>
   <p>Face a window or a lamp, because dim light makes the edges of your hair hard to see. It also helps to stand in front of
