@@ -91,6 +91,10 @@
   .tile div { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 14px; background: var(--rule); }
   .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tile span { display: block; padding: .4rem .25rem .25rem; font-size: .9rem; line-height: 1.35; }
+  .tile small { display: block; color: var(--muted); font-size: inherit; }
+  a.tile { text-decoration: none; }
+  #unclaimed { text-align: center; }
+  #unclaimed .note { max-width: 34rem; margin: 0 auto 1.25rem; text-wrap: balance; }
   .status { text-align: center; color: var(--muted); }
   .status:empty { display: none; }
   .more { margin: 1.5rem 0 0; text-align: center; }
@@ -121,7 +125,7 @@
   <div class="text top">
     <a href="index.html"><img src="icon.png" alt="Ayust home" width="72" height="72"></a>
     <h1>What color did the dice pick?</h1>
-    <p class="lead">Real people, trying on random hair colors live with Ayust.</p>
+    <p class="lead">Random hair colors, tried on live with Ayust.</p>
   </div>
 
   <div class="wall">
@@ -129,6 +133,11 @@
     <p class="status" id="status" role="status">Loading…</p>
     <div class="grid" id="grid"></div>
     <p class="more"><button class="btn" id="more" hidden>Show more</button></p>
+    <section id="unclaimed" hidden>
+      <h2>WAITING FOR A FIRST CLIP</h2>
+      <p class="note">These are samples, because nobody has kept these colors yet. Get the app, roll the dice, and your clip could be the first.</p>
+      <div class="grid" id="models"></div>
+    </section>
     <noscript><p class="status">The videos need JavaScript.</p></noscript>
   </div>
 
@@ -173,6 +182,7 @@ const server = location.protocol === 'https:' ? 'https://api.ayust.com' : `http:
 const find = (id) => document.getElementById(id);
 const grid = find('grid'), status = find('status'), more = find('more'), viewer = find('viewer'), video = find('video');
 const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+const store = 'https://apps.apple.com/app/id6852967280';
 let color = new URLSearchParams(location.search).get('color') || '', next = null, request = 0, open = null;
 
 function make(name, text, className) {
@@ -206,9 +216,34 @@ function chip(id, name, swatches) {
   return button;
 }
 
+const colorList = ask('/colors').then(({ colors }) => colors);
+
+/** Shows a sample of every color that nobody has kept. Only the last page tells which those are. */
+async function showUnclaimed(number) {
+  const section = find('unclaimed');
+  section.hidden = true;
+  if (color || next) return;
+  const kept = new Set([...grid.children].map((one) => one.clip.kept.color));
+  const colors = await colorList.catch(() => []);
+  if (number !== request) return;
+  const left = colors.filter((one) => !kept.has(one.id));
+  find('models').replaceChildren(...left.map((one) => {
+    const link = make('a', undefined, 'tile'), picture = make('div'), model = make('img'), name = make('span', one.name);
+    Object.assign(model, { src: `images/colors/color-${one.id}.jpg`, alt: '', loading: 'lazy' });
+    picture.append(model);
+    name.append(make('small', 'Be the first'));
+    link.append(picture, name);
+    link.href = store;
+    link.setAttribute('aria-label', `${one.name}: be the first. Get Ayust on the App Store`);
+    return link;
+  }));
+  section.hidden = !left.length;
+  if (left.length) status.textContent = '';
+}
+
 async function loadColors() {
   try {
-    const { colors } = await ask('/colors');
+    const colors = await colorList;
     const used = colors.filter((one) => one.count || one.id === color);
     if (used.length) find('colors').append(chip('', 'All'), ...used.map((one) => chip(one.id, one.name, one.swatches)));
     find('colors').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -236,11 +271,13 @@ function tile(clip) {
 
 async function load(isMore) {
   const number = ++request;
+  let hasFailed = false;
   more.disabled = true;
   if (!isMore) {
     next = null;
     more.hidden = true;
     grid.replaceChildren();
+    find('unclaimed').hidden = true;
     status.textContent = 'Loading…';
   }
   try {
@@ -253,11 +290,14 @@ async function load(isMore) {
     status.textContent = grid.children.length ? '' : 'No clips yet. Yours could be the first.';
   } catch {
     if (number !== request) return;
+    hasFailed = true;
+    find('unclaimed').hidden = true;
     status.textContent = 'The clips can’t be loaded now. Please try again later.';
   }
   more.hidden = !next;
   more.disabled = false;
   play();
+  if (!hasFailed) showUnclaimed(number);
 }
 
 /** Plays only the two clips closest to the middle of the screen. */
