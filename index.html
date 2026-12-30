@@ -125,10 +125,11 @@
   /* The app's screens: wider than the text where there's room, two by two on a phone. */
   .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 0 -9rem 1rem; }
   .screens figure { margin: 0; }
-  .screens img {
-    display: block; width: 100%; height: auto;
+  .screens img, .screens video {
+    display: block; width: 100%; height: auto; aspect-ratio: 540 / 1115; object-fit: cover;
     border: 3px solid #1b1026; border-radius: 22px; background: #1b1026;
   }
+  .screens video { cursor: pointer; }
   .screens figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.4; color: var(--muted); text-align: center; }
   @media (max-width: 56rem) { .screens { grid-template-columns: repeat(2, 1fr); margin: 0 0 1rem; } }
 </style>
@@ -147,7 +148,7 @@
 
   <div class="screens">
     <figure>
-      <img src="images/live.jpg?v=2" alt="Copper hair shown live in the Ayust app, with rows of colors and tones to choose from" width="540" height="1115">
+      <video id="preview" src="videos/preview.mp4" poster="images/preview.jpg" width="540" height="1115" muted loop playsinline preload="none" aria-label="Three people shake their heads, and each time the app gives their hair a new color"></video>
       <figcaption>See your new hair color live</figcaption>
     </figure>
     <figure>
@@ -219,5 +220,20 @@
   <footer><a href="gallery.html">Gallery</a> · <a href="privacy.html">Privacy Policy</a></footer>
 
 </main>
+<script>
+  // Plays while it's on the screen. A tap pauses it, and it stays paused. People who asked for less motion or less
+  // data get the picture, and a tap plays it.
+  const preview = document.getElementById('preview');
+  let plays = !(matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData), isSeen = false;
+  const update = () => plays && isSeen ? preview.play().catch(() => {}) : preview.pause();
+  new IntersectionObserver(([entry]) => { isSeen = entry.isIntersecting; update(); }, { threshold: .25 }).observe(preview);
+  preview.tabIndex = 0;
+  preview.setAttribute('role', 'button');
+  const toggle = () => { plays = preview.paused; update(); };
+  preview.addEventListener('click', toggle);
+  preview.addEventListener('keydown', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggle(); }
+  });
+</script>
 </body>
 </html>
